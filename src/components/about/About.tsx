@@ -10,7 +10,7 @@ export default function About() {
     >
       <div className={styles.paper}>
         <header className={styles.newspaperHeader}>
-          <div className={styles.masthead}>The Jakarta Times</div>
+          <div className={styles.masthead}>The Jakarta </div>
 
           <div className={styles.headerRule} />
 
