@@ -1,0 +1,1162 @@
+/* =========================================
+   HERO — DESKTOP GALLERY
+   Consolidated stylesheet (duplicate rules removed)
+   ========================================= */
+
+@property --candle-level {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.62;
+}
+
+@property --frame-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* -----------------------------------------
+   Main layout and background
+   ----------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #15100d;
+  color: #eee3d2;
+}
+
+.scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.7778svh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  isolation: isolate;
+  --candle-level: 0.62;
+  animation: candleEnvironment 3.6s linear infinite;
+}
+
+.background {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+
+.vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 7, 5, 0.22) 0%,
+      transparent 22%,
+      transparent 76%,
+      rgba(10, 7, 5, 0.25) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 52%,
+      rgba(10, 7, 5, 0.18) 100%
+    );
+}
+
+/* -----------------------------------------
+   Candlelight and environmental illumination
+   ----------------------------------------- */
+
+.wallLight {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 8% 16% at 75.5% 44.5%,
+      rgba(255, 239, 198, 0.36) 0%,
+      rgba(255, 189, 106, 0.22) 32%,
+      rgba(255, 141, 62, 0.08) 60%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 17% 25% at 76% 45.5%,
+      rgba(255, 177, 96, 0.14) 0%,
+      rgba(255, 142, 65, 0.055) 48%,
+      transparent 78%
+    );
+  filter: blur(10px) saturate(1.15);
+  opacity: calc(var(--candle-level) * 0.82);
+  will-change: opacity;
+}
+
+.objectLight {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 5% 12% at 75.5% 64%,
+      rgba(255, 224, 165, 0.25) 0%,
+      rgba(255, 174, 91, 0.12) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 8% 9% at 62% 82%,
+      rgba(255, 187, 104, 0.13) 0%,
+      transparent 76%
+    );
+  filter: blur(9px);
+  opacity: calc(var(--candle-level) * 0.65);
+  will-change: opacity;
+}
+
+.tableLight {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 13% 3.8% at 75.5% 91%,
+      rgba(255, 211, 151, 0.28) 0%,
+      rgba(255, 170, 91, 0.14) 43%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 8% 3% at 68% 89%,
+      rgba(255, 176, 95, 0.09) 0%,
+      transparent 78%
+    );
+  filter: blur(10px);
+  opacity: calc(var(--candle-level) * 0.72);
+  will-change: opacity;
+}
+
+.flameAura {
+  position: absolute;
+  z-index: 3;
+  left: 75.5%;
+  top: 44.5%;
+  width: 10%;
+  height: 14%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 244, 210, 0.26) 0%,
+    rgba(255, 198, 112, 0.19) 29%,
+    rgba(255, 137, 57, 0.07) 57%,
+    transparent 78%
+  );
+  filter: blur(11px);
+  opacity: calc(var(--candle-level) * 0.95);
+  transform: translate(-50%, -50%) scale(calc(0.92 + var(--candle-level) * 0.12));
+}
+
+.flame {
+  position: absolute;
+  z-index: 4;
+  left: 75.5%;
+  top: 42.9%;
+  width: 1.25%;
+  height: 4.95%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  opacity: calc(0.78 + var(--candle-level) * 0.24);
+  animation: flameWaver 1.8s ease-in-out infinite;
+}
+
+.flame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -110%;
+  top: -65%;
+  width: 320%;
+  height: 230%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 231, 173, 0.38) 0%,
+    rgba(255, 171, 83, 0.19) 40%,
+    transparent 75%
+  );
+  filter: blur(8px);
+  opacity: calc(var(--candle-level) * 0.85);
+}
+
+.flameShape {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 92%;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 250, 224, 1))
+    drop-shadow(0 0 8px rgba(255, 190, 100, 0.88))
+    drop-shadow(0 0 17px rgba(255, 137, 54, 0.48));
+  animation: flameShapeFlicker 1.15s ease-in-out infinite;
+}
+
+.flameOuter,
+.flameCore {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.flameOuter {
+  animation: flameOuterFlicker 1.35s ease-in-out infinite;
+}
+
+.flameCore {
+  animation: flameCoreFlicker 0.95s ease-in-out infinite;
+}
+
+.flameRays {
+  position: absolute;
+  z-index: 3;
+  left: 75.5%;
+  top: 44.5%;
+  width: 15%;
+  height: 22%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 28% 40% at 50% 34%,
+      rgba(255, 246, 214, 0.4) 0%,
+      rgba(255, 201, 125, 0.15) 42%,
+      transparent 78%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 47%,
+      rgba(255, 244, 210, 0.12) 49.5%,
+      rgba(255, 250, 224, 0.36) 50%,
+      rgba(255, 244, 210, 0.12) 50.5%,
+      transparent 53%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 48%,
+      rgba(255, 240, 200, 0.16) 50%,
+      transparent 52%
+    );
+  filter: blur(5px);
+  opacity: calc(var(--candle-level) * 0.9);
+  animation: rayFlicker 1.7s ease-in-out infinite;
+}
+
+/* Soft volumetric beam. The texture is intentionally diffuse, not polygonal. */
+.candleBeam {
+  position: absolute;
+  z-index: 3;
+  left: 75.5%;
+  top: 17.5%;
+  width: 7%;
+  height: 26.5%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+  mix-blend-mode: screen;
+  opacity: 0.58;
+  animation: beamIntensity 4s ease-in-out infinite;
+}
+
+.beamTexture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  clip-path: none;
+  background:
+    radial-gradient(
+      ellipse 40% 18% at 50% 98%,
+      rgba(255, 248, 222, 0.36) 0%,
+      rgba(255, 218, 160, 0.19) 38%,
+      transparent 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 225, 180, 0.025) 22%,
+      rgba(255, 237, 198, 0.12) 42%,
+      rgba(255, 248, 218, 0.23) 50%,
+      rgba(255, 237, 198, 0.12) 58%,
+      rgba(255, 225, 180, 0.025) 78%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 17px,
+      rgba(255, 246, 218, 0.025) 18px 19px,
+      transparent 20px 35px
+    );
+  filter: blur(9px);
+  mask-image: linear-gradient(to top, transparent 0%, black 10%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 10%, black 78%, transparent 100%);
+  animation: beamTextureFlow 5.5s ease-in-out infinite;
+}
+
+.beamCore {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38%;
+  display: block;
+  width: 24%;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(255, 239, 202, 0.08) 20%,
+    rgba(255, 249, 222, 0.27) 60%,
+    rgba(255, 245, 214, 0.12) 90%,
+    transparent 100%
+  );
+  filter: blur(5px);
+  opacity: 0.75;
+  animation: beamCoreFlow 2.8s ease-in-out infinite;
+}
+
+/* -----------------------------------------
+   Decorative metallic shimmer
+   ----------------------------------------- */
+
+.ornamentShimmer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glint {
+  position: absolute;
+  width: clamp(9px, 1.1vw, 18px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 235, 1) 0%,
+    rgba(255, 230, 174, 0.85) 14%,
+    rgba(255, 183, 90, 0.35) 37%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 5px rgba(255, 209, 128, 0.9));
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: metalGlint 8s ease-in-out infinite;
+}
+
+.glint::before,
+.glint::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 218, 0.95), transparent);
+}
+
+.glint::before {
+  width: 190%;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.glint::after {
+  width: 1px;
+  height: 190%;
+  transform: translate(-50%, -50%);
+}
+
+.glintGoblet {
+  left: 55.2%;
+  top: 69.5%;
+  animation-delay: 0s;
+}
+
+.glintBird {
+  left: 65.5%;
+  top: 75.8%;
+  animation-delay: 2.6s;
+}
+
+.glintCandle {
+  left: 75.6%;
+  top: 62.5%;
+  animation-delay: 5.1s;
+}
+
+/* -----------------------------------------
+   Interactive picture frames
+   ----------------------------------------- */
+
+.frameHotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.frameLink {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #eadcc7;
+  text-decoration: none;
+  outline: none;
+}
+
+.frameLink::before {
+  z-index: 1;
+}
+
+.frameLink::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: 0;
+  border: 1px solid rgba(255, 218, 160, 0.65);
+  box-shadow:
+    0 0 8px 2px rgba(255, 209, 137, 0.55),
+    0 0 18px 6px rgba(255, 179, 94, 0.34),
+    0 0 32px 12px rgba(255, 149, 68, 0.2),
+    0 0 52px 18px rgba(255, 137, 55, 0.09),
+    inset 0 0 12px rgba(255, 218, 160, 0.1);
+  opacity: 0;
+  filter: blur(1.5px);
+  transition: opacity 450ms ease, box-shadow 450ms ease;
+  pointer-events: none;
+}
+
+.frameLink:hover::after,
+.frameLink:focus-visible::after {
+  opacity: 1;
+  animation: frameHaloPulse 2.8s ease-in-out infinite;
+}
+
+.frameLink:hover::before,
+.frameLink:focus-visible::before {
+  opacity: 1;
+  animation: frameLightTravel 2.5s linear infinite;
+}
+
+.frameHint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -42px;
+  transform: translate(-50%, 8px);
+  padding: 8px 12px;
+  white-space: nowrap;
+  color: #f2d7a6;
+  background: rgba(23, 17, 12, 0.94);
+  border: 1px solid rgba(190, 151, 91, 0.65);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transition: opacity 250ms ease, transform 250ms ease;
+  pointer-events: none;
+}
+
+.frameLink:hover .frameHint,
+.frameLink:focus-visible .frameHint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.portraitLink {
+  left: 6%;
+  top: 0;
+  width: 24.7%;
+  height: 57.2%;
+}
+
+.certificateLink {
+  left: 55.1%;
+  top: 0;
+  width: 20.4%;
+  height: 48.2%;
+}
+
+.projectLink {
+  left: 75.9%;
+  top: 0;
+  width: 24%;
+  height: 48%;
+}
+
+/* Tighter glow around the portrait frame */
+.portraitLink::before {
+  inset: -1px 2px;
+}
+
+.portraitLink::after {
+  inset: 0 3px;
+  border: 1px solid rgba(255, 218, 160, 0.75);
+  box-shadow:
+    0 0 4px 1px rgba(255, 209, 137, 0.45),
+    0 0 12px 3px rgba(255, 179, 94, 0.25),
+    0 0 24px 8px rgba(255, 149, 68, 0.12),
+    inset 0 0 8px rgba(255, 218, 160, 0.08);
+  filter: blur(1px);
+}
+
+.portraitLink:hover,
+.portraitLink:focus-visible {
+  filter: drop-shadow(0 0 4px rgba(255, 195, 112, 0.22));
+}
+
+/* Optional decorative frame runners, if rendered in Hero.tsx */
+.frameRunner {
+  position: absolute;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--frame-angle),
+    transparent 0deg 300deg,
+    rgba(255, 183, 86, 0.12) 316deg,
+    rgba(255, 209, 137, 0.7) 332deg,
+    rgba(255, 251, 220, 1) 342deg,
+    rgba(255, 183, 86, 0.75) 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 200, 116, 0.8))
+    drop-shadow(0 0 7px rgba(255, 164, 69, 0.35));
+  animation: frameTrace 10s linear infinite;
+}
+
+.portraitFrameRunner {
+  left: 6%;
+  top: 0;
+  width: 24.7%;
+  height: 57.2%;
+  animation-delay: 0s;
+}
+
+.certificateFrameRunner {
+  left: 55.1%;
+  top: 0;
+  width: 20.4%;
+  height: 48.2%;
+  animation-delay: 2.5s;
+}
+
+.projectFrameRunner {
+  left: 75.9%;
+  top: 0;
+  width: 24%;
+  height: 48%;
+  animation-delay: 5s;
+}
+
+/* -----------------------------------------
+   Desktop header and signature
+   ----------------------------------------- */
+
+.header {
+  position: absolute;
+  z-index: 5;
+  top: clamp(20px, 3.3vw, 48px);
+  left: clamp(20px, 4.2vw, 76px);
+  right: clamp(20px, 4.2vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.wordmark {
+  color: #eadcc7;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.edition {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(234, 220, 199, 0.78);
+  font-size: 9px;
+}
+
+.edition i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b99a6b;
+}
+
+.intro {
+  position: absolute;
+  z-index: 5;
+  left: clamp(20px, 4.2vw, 76px);
+  bottom: clamp(58px, 8vh, 100px);
+  max-width: min(470px, 40vw);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.eyebrow {
+  color: #d2b78d;
+  font-size: 9px;
+  letter-spacing: 0.19em;
+  font-weight: 600;
+}
+
+.intro p {
+  margin: 9px 0 0;
+  color: rgba(245, 235, 220, 0.92);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.25vw, 21px);
+  line-height: 1.35;
+}
+
+.scrollCue {
+  position: absolute;
+  z-index: 5;
+  right: clamp(20px, 4.2vw, 76px);
+  bottom: clamp(24px, 4vh, 42px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e3d1b3;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.scrollArrow {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(208, 177, 128, 0.65);
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.signature {
+  position: absolute;
+  z-index: 10;
+  left: clamp(24px, 4.2vw, 76px);
+  bottom: clamp(52px, 8vh, 90px);
+  font-family: var(--font-signature), cursive;
+  font-size: clamp(48px, 5.2vw, 82px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #c49a60;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.65),
+    0 0 14px rgba(190, 142, 76, 0.16);
+  transform: rotate(-3deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* -----------------------------------------
+   Mobile navigation
+   ----------------------------------------- */
+
+.mobileNav {
+  display: none;
+}
+
+/* -----------------------------------------
+   Keyframes
+   ----------------------------------------- */
+
+@keyframes candleEnvironment {
+  0%, 100% { --candle-level: 0.57; }
+  9% { --candle-level: 0.73; }
+  18% { --candle-level: 0.62; }
+  27% { --candle-level: 0.86; }
+  39% { --candle-level: 0.59; }
+  51% { --candle-level: 0.77; }
+  63% { --candle-level: 0.65; }
+  74% { --candle-level: 0.9; }
+  86% { --candle-level: 0.61; }
+  94% { --candle-level: 0.79; }
+}
+
+@keyframes flameWaver {
+  0%, 100% { transform: translateX(-50%) rotate(-1.5deg) scaleX(0.96); }
+  23% { transform: translateX(-50%) rotate(1.8deg) scaleX(1.05); }
+  46% { transform: translateX(-50%) rotate(-0.7deg) scaleX(0.98); }
+  68% { transform: translateX(-50%) rotate(2deg) scaleX(1.06); }
+  84% { transform: translateX(-50%) rotate(-1.2deg) scaleX(0.95); }
+}
+
+@keyframes flameShapeFlicker {
+  0%, 100% { transform: scale(0.98, 1); opacity: 0.96; }
+  25% { transform: scale(1.04, 1.035); opacity: 1; }
+  50% { transform: scale(0.96, 0.97); opacity: 0.92; }
+  75% { transform: scale(1.06, 1.02); opacity: 0.99; }
+}
+
+@keyframes flameOuterFlicker {
+  0%, 100% { transform: rotate(-1deg) scaleX(0.97); }
+  40% { transform: rotate(1deg) scaleX(1.04); }
+  70% { transform: rotate(-0.5deg) scaleX(0.96); }
+}
+
+@keyframes flameCoreFlicker {
+  0%, 100% { opacity: 0.92; }
+  38% { opacity: 1; }
+  68% { opacity: 0.84; }
+}
+
+@keyframes rayFlicker {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  35% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  68% {
+    opacity: 0.52;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+}
+
+@keyframes metalGlint {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  4% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  7% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  10% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+@keyframes frameTrace {
+  0% { --frame-angle: 0deg; opacity: 0; }
+  8% { opacity: 0; }
+  12% { opacity: 0.95; }
+  36% { --frame-angle: 360deg; opacity: 0.72; }
+  43%, 100% { --frame-angle: 360deg; opacity: 0; }
+}
+
+@keyframes frameLightTravel {
+  from { --frame-angle: 0deg; }
+  to { --frame-angle: 360deg; }
+}
+
+@keyframes frameHaloPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes beamIntensity {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateX(-50%) scaleX(0.94);
+  }
+  35% {
+    opacity: 0.7;
+    transform: translateX(-50%) scaleX(1.04);
+  }
+  68% {
+    opacity: 0.49;
+    transform: translateX(-50%) scaleX(0.98);
+  }
+}
+
+@keyframes beamTextureFlow {
+  0%, 100% {
+    background-position: 50% 98%, 50% 50%, 50% 0%;
+    filter: blur(9px);
+  }
+  50% {
+    background-position: 50% 96%, 51% 50%, 50% 22%;
+    filter: blur(11px);
+  }
+}
+
+@keyframes beamCoreFlow {
+  0%, 100% { opacity: 0.45; }
+  45% { opacity: 0.85; }
+  72% { opacity: 0.58; }
+}
+
+/* -----------------------------------------
+   Tablet landscape: layout only.
+   Interactive effects are disabled below.
+   ----------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .header {
+    top: 28px;
+    left: 32px;
+    right: 32px;
+  }
+
+  .intro {
+    left: 32px;
+    bottom: 75px;
+    max-width: 390px;
+  }
+
+  .headline {
+    font-size: clamp(42px, 5vw, 62px);
+  }
+
+  .scrollCue {
+    right: 32px;
+    bottom: 30px;
+  }
+}
+
+/* -----------------------------------------
+   Tablet portrait
+   ----------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .hero {
+    height: 100svh;
+    min-height: 800px;
+  }
+
+  .header {
+    top: 30px;
+    left: 30px;
+    right: 30px;
+  }
+
+  .intro {
+    left: 35px;
+    right: 35px;
+    bottom: 95px;
+    max-width: 460px;
+  }
+
+  .intro p {
+    font-size: 23px;
+  }
+
+  .scrollCue {
+    right: 35px;
+    bottom: 35px;
+  }
+}
+
+/* -----------------------------------------
+   Mobile
+   ----------------------------------------- */
+
+@media (max-width: 767px) {
+  .hero {
+    height: 100svh;
+    min-height: 680px;
+    max-height: 950px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+    overflow: hidden;
+  }
+
+  .background {
+    object-fit: cover;
+    object-position: 53% center;
+  }
+
+  .vignette {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 7, 5, 0.48) 0%,
+        transparent 27%,
+        rgba(10, 7, 5, 0.12) 48%,
+        rgba(10, 7, 5, 0.76) 100%
+      ),
+      linear-gradient(90deg, rgba(10, 7, 5, 0.2), transparent 75%);
+  }
+
+  .header {
+    top: 24px;
+    left: 22px;
+    right: 22px;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .edition {
+    gap: 6px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+  .intro {
+    left: 23px;
+    right: 23px;
+    bottom: 105px;
+    max-width: 390px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    line-height: 1.7;
+  }
+
+  .intro p {
+    max-width: 360px;
+    margin-top: 11px;
+    font-size: clamp(20px, 5.5vw, 27px);
+    line-height: 1.25;
+  }
+
+  .scrollCue {
+    left: 23px;
+    right: auto;
+    bottom: 35px;
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .scrollArrow {
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+  }
+
+  .signature {
+    left: 22px;
+    bottom: 7vh;
+    font-size: clamp(42px, 9vw, 58px);
+  }
+
+  /* Navigation appears only on mobile */
+  .mobileNav {
+    position: absolute;
+    z-index: 12;
+    top: 90px;
+    bottom: auto;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .mobileNavLeft,
+  .mobileNavRight {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .mobileNavLeft {
+    align-items: flex-start;
+  }
+
+  .mobileNavRight {
+    align-items: flex-end;
+  }
+
+  .mobileNavLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 11px;
+    background: rgba(23, 17, 12, 0.88);
+    border: 1px solid rgba(190, 151, 91, 0.55);
+    color: #e5d2b2;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: background 250ms ease, border-color 250ms ease, color 250ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobileNavLink:active {
+    background: rgba(116, 77, 38, 0.92);
+    border-color: #d6b27a;
+    color: #fff0d0;
+  }
+
+  .mobileNavArrow {
+    color: #d6b27a;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .mobileNavLink:focus-visible {
+    outline: 2px solid #d6b27a;
+    outline-offset: 3px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .header {
+    left: 17px;
+    right: 17px;
+  }
+
+  .wordmark {
+    font-size: 8px;
+  }
+
+  .edition {
+    font-size: 6px;
+  }
+
+  .intro {
+    left: 18px;
+    right: 18px;
+    bottom: 100px;
+  }
+
+  .eyebrow {
+    font-size: 7px;
+  }
+
+  .intro p {
+    font-size: 20px;
+  }
+
+  .scrollCue {
+    left: 18px;
+    bottom: 28px;
+  }
+
+  .mobileNav {
+    left: 10px;
+    right: 10px;
+    top: 82px;
+  }
+
+  .mobileNavLink {
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 7px;
+  }
+}
+
+/* -----------------------------------------
+   Tablet and touch-device simplification
+   ----------------------------------------- */
+
+@media (max-width: 1199px), (hover: none) and (pointer: coarse) {
+  .frameHotspots,
+  .frameLink,
+  .frameRunner,
+  .portraitFrameRunner,
+  .certificateFrameRunner,
+  .projectFrameRunner,
+  .ornamentShimmer,
+  .glint,
+  .flame,
+  .flameAura,
+  .flameRays,
+  .candleBeam,
+  .wallLight,
+  .objectLight,
+  .tableLight {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    animation: none !important;
+  }
+
+  .scene {
+    animation: none !important;
+    --candle-level: 0.62;
+  }
+}
+
+/* -----------------------------------------
+   Reduced motion
+   ----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .flame,
+  .flameShape,
+  .flameOuter,
+  .flameCore,
+  .flameAura,
+  .wallLight,
+  .objectLight,
+  .tableLight,
+  .flameRays,
+  .candleBeam,
+  .beamTexture,
+  .beamCore,
+  .frameRunner,
+  .frameLink:hover::before,
+  .frameLink:focus-visible::before,
+  .frameLink:hover::after,
+  .frameLink:focus-visible::after,
+  .glint,
+  .mobileNavLink {
+    animation: none !important;
+    transition: none !important;
+  }
+}
