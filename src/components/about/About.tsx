@@ -37,7 +37,6 @@ export default function About() {
         </header>
 
         <div className={styles.article}>
-<<<<<<< HEAD
           <figure className={styles.portrait}>
             <Image
               src="/images/about/pasfoto.png"
@@ -50,8 +49,6 @@ export default function About() {
             />
           </figure>
 
-=======
->>>>>>> feat/about
           <div className={styles.articleCopy}>
             <h2 className={styles.articleTitle}>Meet Fauzan Althaf Rianto</h2>
 
