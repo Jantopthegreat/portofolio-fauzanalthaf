@@ -40,7 +40,7 @@ export default function About() {
           <figure className={styles.portrait}>
             <Image
               src="/images/about/pasfoto.png"
-              alt="Portrait of Fauzan Althaf R"
+              alt="Portrait of Fauzan Althaf Rian"
               width={900}
               height={1200}
               priority={false}
