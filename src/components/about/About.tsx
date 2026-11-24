@@ -37,18 +37,6 @@ export default function About() {
         </header>
 
         <div className={styles.article}>
-          <figure className={styles.portrait}>
-            <Image
-              src="/images/about/pasfoto.png"
-              alt="Portrait of Fauzan Althaf R"
-              width={900}
-              height={1200}
-              priority={false}
-              className={styles.portraitImage}
-              sizes="(max-width: 760px) 100vw, 38vw"
-            />
-          </figure>
-
           <div className={styles.articleCopy}>
             <h2 className={styles.articleTitle}>Meet Fauzan Althaf Rianto</h2>
 
