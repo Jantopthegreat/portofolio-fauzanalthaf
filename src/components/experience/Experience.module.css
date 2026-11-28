@@ -201,8 +201,75 @@
   max-width: 52ch;
 }
 
+.plaqueSummary + .plaqueSummary {
+  margin-top: 10px;
+}
+
+.workSlides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.workSlide {
+  grid-area: 1 / 1;
+}
+
+.workControls,
+.workPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workControls {
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.workNavButton,
+.workPageButton {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #b49b72;
+  cursor: pointer;
+}
+
+.workNavButton {
+  border: 1px solid rgba(180, 155, 114, 0.45);
+}
+
+.workNavButton:hover,
+.workPageButton:hover {
+  color: #f2eadc;
+}
+
+.workNavButton:focus-visible,
+.workPageButton:focus-visible {
+  outline: 2px solid #b99a6b;
+  outline-offset: 3px;
+}
+
+.workPageButton::before {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.workPageButton[aria-pressed="true"]::before {
+  background: currentColor;
+}
+
 /* -----------------------------------------
-   RIGHT: Brass Hook Rail + 4 Leather Key-Fobs + Velvet Photo Tray
+   RIGHT: Brass Hook Rail + Leather Key-Fobs + Velvet Photo Tray
    ----------------------------------------- */
 
 .orgColumn {
@@ -251,7 +318,7 @@
 
 .fobGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 1.2vw, 16px);
   padding: 0 6px;
 }
@@ -313,7 +380,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  flex: 1;
   width: 100%;
   min-height: 120px;
   margin-top: 3px;
@@ -356,26 +423,35 @@
 .fobRivet {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #cbb082, #7a603a);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-.fobOrgName {
+.fobRole {
   margin-top: 8px;
   color: #ebe3d6;
   font-family: var(--font-luxury-display), Georgia, serif;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.2;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fobOrgName {
+  margin-top: 4px;
+  color: #c2b5a2;
+  font-family: var(--font-luxury-display), Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .fobYears {
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 6px;
   color: #958879;
   font-family: var(--font-luxury-body), Georgia, serif;
   font-size: 11px;
@@ -453,7 +529,7 @@
 }
 
 .trayMeta {
-  margin: 0;
+  margin: 6px 0 0;
   color: #b49b72;
   font-family: var(--font-luxury-body), Georgia, serif;
   font-size: 12px;
@@ -470,7 +546,7 @@
   line-height: 1.15;
 }
 
-.trayRole {
+.trayOrg {
   margin: 4px 0 0;
   color: #c2b5a2;
   font-family: var(--font-luxury-display), Georgia, serif;
@@ -505,7 +581,7 @@
     font-size: 1.22rem;
   }
 
-  .trayRole {
+  .trayOrg {
     font-size: 1rem;
   }
 
@@ -574,8 +650,12 @@
     padding: 10px 8px;
   }
 
-  .fobOrgName {
+  .fobRole {
     font-size: 13px;
+  }
+
+  .fobOrgName {
+    font-size: 12px;
   }
 
   .velvetTray {

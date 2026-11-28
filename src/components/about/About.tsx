@@ -30,9 +30,9 @@ export default function About() {
           </div>
 
           <h1 id="about-headline" className={styles.headline}>
-            <span>FRESH GRADUATE WITH</span>
-            <span>4 LIVE WEBSITES &amp; 2 AI/ML</span>
-            <span>PROJECTS</span>
+            <span>BUILDING SOFTWARE.</span>
+            <span>ENGINEERING</span>
+            <span>INTELLIGENCE.</span>
           </h1>
         </header>
 
@@ -53,22 +53,16 @@ export default function About() {
             <h2 className={styles.articleTitle}>Meet Fauzan Althaf Rianto</h2>
 
             <p>
-              I&apos;m Fauzan Althaf Rianto, an Information Technology graduate
-              from Universitas Muhammadiyah Yogyakarta with a strong interest in
-              building digital products that solve real-world problems.
+              I&apos;m a software engineer, AI/ML engineer, and co-founder of
+              Dhurva Tech. I coordinated a four-person team that delivered
+              three client web applications from requirements to production.
             </p>
 
             <p>
-              Through client projects and professional experience, I&apos;ve
-              worked across frontend and backend development, building web
-              applications, APIs, database systems, and solutions integrated
-              with AI and machine learning.
-            </p>
-
-            <p>
-              I enjoy turning ideas and requirements into reliable,
-              user-friendly products — from planning and development to
-              deployment.
+              My applied AI work spans predictive modeling, natural language
+              processing, generative AI, and computer vision research. For
+              HaloIna, I benchmarked six classifiers and integrated the
+              selected model into a live postpartum depression screening workflow.
             </p>
 
             <div className={styles.education}>
@@ -77,7 +71,8 @@ export default function About() {
                 Universitas Muhammadiyah Yogyakarta
               </p>
               <p>Bachelor of Information Technology</p>
-              <p className={styles.gpa}>GPA: 3.56 / 4.00</p>
+              <p>Data Science specialization · Sep 2022–Sep 2026</p>
+              <p className={styles.gpa}>Cum Laude · GPA 3.56 / 4.00</p>
             </div>
           </div>
         </div>

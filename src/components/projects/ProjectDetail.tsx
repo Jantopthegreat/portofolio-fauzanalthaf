@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import Image from "next/image";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "./projectData";
 import styles from "./ProjectDetail.module.css";
 
@@ -28,16 +28,18 @@ export default function ProjectDetail({
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
 
+  const slideCount = project.gallery.length;
+  const hasMultipleSlides = slideCount > 1;
+
   const showPrevious = useCallback(() => {
-    setActiveSlide(
-      (current) =>
-        (current - 1 + project.gallery.length) % project.gallery.length
-    );
-  }, [project.gallery.length]);
+    if (slideCount < 2) return;
+    setActiveSlide((current) => (current - 1 + slideCount) % slideCount);
+  }, [slideCount]);
 
   const showNext = useCallback(() => {
-    setActiveSlide((current) => (current + 1) % project.gallery.length);
-  }, [project.gallery.length]);
+    if (slideCount < 2) return;
+    setActiveSlide((current) => (current + 1) % slideCount);
+  }, [slideCount]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -54,10 +56,12 @@ export default function ProjectDetail({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onBack, showPrevious, showNext]);
 
-  const activeImage = project.gallery[activeSlide] ?? project.gallery[0];
+  const activeImage = project.gallery[activeSlide];
+  const imageSrc = activeImage ? activeImage.src : project.coverImage;
+  const imageAlt = activeImage
+    ? activeImage.alt || `${project.name} — ${activeImage.title}`
+    : `${project.name} cover artwork`;
   const slideKey = `${project.slug}-${activeSlide}`;
-  const canRenderImage =
-    Boolean(activeImage?.src) && !failedSlides[slideKey];
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     pointerStart.current = { x: event.clientX, y: event.clientY };
@@ -118,21 +122,18 @@ export default function ProjectDetail({
           <div
             className={styles.gallery}
             aria-label={`${project.name} project gallery`}
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
+            onPointerDown={hasMultipleSlides ? handlePointerDown : undefined}
+            onPointerUp={hasMultipleSlides ? handlePointerUp : undefined}
             onPointerCancel={() => {
               pointerStart.current = null;
             }}
           >
             <div className={styles.galleryCanvas}>
-              {canRenderImage && activeImage?.src ? (
+              {imageSrc && !failedSlides[slideKey] ? (
                 <div className={styles.imageSlide}>
                   <Image
-                    src={activeImage.src}
-                    alt={
-                      activeImage.alt ||
-                      `${project.name} — ${activeImage.title}`
-                    }
+                    src={imageSrc}
+                    alt={imageAlt}
                     fill
                     sizes="(max-width: 960px) 92vw, 48vw"
                     className={styles.detailImage}
@@ -149,12 +150,12 @@ export default function ProjectDetail({
               ) : (
                 <div className={styles.screenshotPlaceholder}>
                   <strong>{project.name}</strong>
-                  <span>{activeImage?.title || "Screenshot Preview"}</span>
+                  <span>Image unavailable</span>
                 </div>
               )}
             </div>
 
-            {project.gallery.length > 1 && (
+            {hasMultipleSlides && (
               <>
                 <button
                   className={`${styles.galleryArrow} ${styles.previous}`}
@@ -176,33 +177,35 @@ export default function ProjectDetail({
             )}
           </div>
 
-          <div
-            className={styles.plateRail}
-            role="tablist"
-            aria-label="Gallery views"
-          >
-            {project.gallery.map((item, idx) => (
-              <button
-                key={`${project.slug}-view-${item.title}`}
-                type="button"
-                role="tab"
-                aria-selected={activeSlide === idx}
-                onClick={() => setActiveSlide(idx)}
-                className={`${styles.plateTab} ${
-                  activeSlide === idx ? styles.plateTabActive : ""
-                }`}
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
+          {hasMultipleSlides && (
+            <div
+              className={styles.plateRail}
+              role="tablist"
+              aria-label="Gallery views"
+            >
+              {project.gallery.map((item, idx) => (
+                <button
+                  key={`${project.slug}-view-${item.title}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSlide === idx}
+                  onClick={() => setActiveSlide(idx)}
+                  className={`${styles.plateTab} ${
+                    activeSlide === idx ? styles.plateTabActive : ""
+                  }`}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className={styles.projectInfo}>
           <div>
             <div className={styles.projectHeading}>
               <h2 id="project-detail-title">{project.name}</h2>
-              <h3>{project.category}</h3>
+              <h3>{project.subtitle}</h3>
             </div>
 
             <div className={styles.hairlineRule} aria-hidden="true" />
@@ -222,9 +225,35 @@ export default function ProjectDetail({
               <dd className={styles.specValue}>{project.role}</dd>
             </div>
             <div className={styles.specItem}>
-              <dt className={styles.specTerm}>Year</dt>
-              <dd className={styles.specValue}>{project.year}</dd>
+              <dt className={styles.specTerm}>Status</dt>
+              <dd className={styles.specValue}>{project.status}</dd>
             </div>
+            <div className={styles.specItem}>
+              <dt className={styles.specTerm}>Category</dt>
+              <dd className={styles.specValue}>{project.category}</dd>
+            </div>
+            {project.year && (
+              <div className={styles.specItem}>
+                <dt className={styles.specTerm}>Year</dt>
+                <dd className={styles.specValue}>{project.year}</dd>
+              </div>
+            )}
+            {project.liveUrl && (
+              <div className={styles.specItem}>
+                <dt className={styles.specTerm}>Website</dt>
+                <dd className={styles.specValue}>
+                  <a
+                    className={styles.liveLink}
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit the ${project.name} website`}
+                  >
+                    Visit website <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            )}
             <div className={`${styles.specItem} ${styles.specItemFull}`}>
               <dt className={styles.specTerm}>Tech Stack</dt>
               <dd className={styles.specValue}>

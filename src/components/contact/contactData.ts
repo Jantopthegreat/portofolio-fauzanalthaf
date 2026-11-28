@@ -11,16 +11,13 @@ export const contactProfile = {
   heading: "Contact",
   intro:
     "Open to full-stack engineering roles, custom web systems, and applied AI collaborations.",
-  monogram: "F · A · R",
+  monogram: "",
   fullName: "Fauzan Althaf Rianto",
-  title: "Full-Stack & AI/ML Engineer",
+  title: "Software Engineer & AI/ML Engineer",
   location: "Yogyakarta, Indonesia",
   email: "fauzangriya@gmail.com",
 };
 
-/**
- * Edit or add your external links here (e.g. LinkedIn, Instagram).
- */
 export const contactChannels: ContactChannel[] = [
   {
     id: "email",
@@ -34,6 +31,20 @@ export const contactChannels: ContactChannel[] = [
     label: "GitHub",
     value: "github.com/Jantopthegreat",
     href: "https://github.com/Jantopthegreat",
+    external: true,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    value: "linkedin.com/in/fauzanaltr",
+    href: "https://www.linkedin.com/in/fauzanaltr/",
+    external: true,
+  },
+  {
+    id: "dhurva-tech",
+    label: "Dhurva Tech",
+    value: "dhurvatech.com",
+    href: "https://www.dhurvatech.com",
     external: true,
   },
   {

@@ -6,6 +6,7 @@ const mobileDirectory = [
   { label: "About Me", href: "#about" },
   { label: "Selected Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 

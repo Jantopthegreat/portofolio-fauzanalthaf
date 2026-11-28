@@ -14,42 +14,55 @@ export type ProjectScope = "web" | "ai";
 export type Project = {
   slug: string;
   name: string;
+  subtitle: string;
   category: string;
-  discipline: string;
   scope: ProjectScope;
-  year: string;
+  year?: string;
   role: string;
   coverImage: string | StaticImageData;
   techStack: string[];
   description: string;
   detail?: string;
   gallery: ProjectGalleryImage[];
-};
+} & (
+  | { status: "Released"; liveUrl: string }
+  | { status: "Unreleased"; liveUrl?: never }
+);
 
 export const projects: Project[] = [
   {
     slug: "haloina",
     name: "HaloIna",
-    category: "Post-partum Depression Detection System",
-    discipline: "AI & Machine Learning",
+    subtitle: "Postpartum Depression Risk Screening",
+    category: "AI & Machine Learning",
     scope: "ai",
+    status: "Released",
     year: "2025",
     role: "Full-Stack & ML Developer",
     coverImage: "/images/projects/haloina/haloina-cover.webp",
+    liveUrl: "https://haloina.life",
     techStack: [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
       "React",
       "TypeScript",
       "Vite",
       "Tailwind CSS",
       "FastAPI",
-      "Python",
-      "Machine Learning",
+      "MySQL",
+      "Prisma ORM",
       "Google Maps API",
+      "Ubuntu VPS",
+      "Nginx",
+      "Uvicorn",
+      "Joblib",
     ],
     description:
-      "A web-based screening platform designed to help identify potential postpartum depression symptoms through a machine-learning assessment. The platform also helps users locate nearby community health centers for further support.",
+      "A web application that screens for early risk of postpartum depression and helps patients find nearby community health centers. It supports separate workflows for patients, midwives, and super admins.",
     detail:
-      "The model achieved an average ROC-AUC of 0.85 after hyperparameter optimization, and the platform has been used by more than 100 mothers.",
+      "Built the machine learning pipeline and benchmarked six classifiers. Logistic Regression achieved a mean ROC-AUC of 0.856 in the final recorded experiment. Integrated the model through FastAPI into a live application supporting more than 100 maternal records.",
     gallery: [
       {
         title: "Product Overview",
@@ -64,11 +77,125 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "myunires",
-    name: "MyUnires",
-    category: "University Student Residence Management System",
-    discipline: "Web Platforms",
+    slug: "bali-cakrawala-geos",
+    name: "Bali Cakrawala Geosurvey",
+    subtitle: "Company Profile, Services & Product Catalog",
+    category: "Web Platforms",
     scope: "web",
+    status: "Released",
+    year: "2025",
+    role: "Full-Stack Web Developer",
+    coverImage: baliCakrawalaCover,
+    liveUrl: "https://www.balicakrawalageosurvey.com",
+    techStack: ["Laravel 12", "PHP", "Blade", "Vite", "MySQL", "Eloquent ORM"],
+    description:
+      "A responsive website for a surveying and mapping business, showcasing its services and a dynamic product catalog.",
+    detail:
+      "Built an authenticated dashboard so the client could manage site content and product listings independently. Integrated WhatsApp for customer inquiries.",
+    gallery: [],
+  },
+  {
+    slug: "transkudamas88",
+    name: "Transkudamas88 Jakarta",
+    subtitle: "Chauffeured Car Rental & Fleet Catalog",
+    category: "Web Platforms",
+    scope: "web",
+    status: "Released",
+    role: "Full-Stack Developer",
+    coverImage: "/images/projects/transkudamas/transkudamas88-cover.webp",
+    liveUrl: "https://www.transkudamas88.com",
+    techStack: ["Next.js", "Tailwind CSS", "PHP", "MySQL", "Vercel"],
+    description:
+      "A responsive website for a chauffeur-driven car rental business in Depok, showcasing its fleet, services, and contact channels.",
+    detail:
+      "Built a Next.js frontend and PHP/MySQL backend so the client could manage fleet listings through a dynamic catalog. Deployed the frontend on Vercel.",
+    gallery: [],
+  },
+  {
+    slug: "documind-id",
+    name: "DocuMind ID",
+    subtitle: "Indonesian Document Question Answering",
+    category: "AI & Machine Learning",
+    scope: "ai",
+    status: "Released",
+    role: "Developer",
+    coverImage: "/images/projects/documind/documind-id-mark.png",
+    liveUrl: "https://documind-id.vercel.app/",
+    techStack: ["Next.js", "Gemini API", "LLM", "RAG"],
+    description:
+      "A document question-answering application that lets users find information in Indonesian-language documents through natural-language queries.",
+    detail:
+      "Built a full-stack Next.js application with a retrieval-augmented generation pipeline and the Google Gemini API to ground answers in relevant document content.",
+    gallery: [],
+  },
+  {
+    slug: "dhurva-tech",
+    name: "Dhurva Tech",
+    subtitle: "Official Company Website",
+    category: "Software Engineering",
+    scope: "web",
+    status: "Released",
+    role: "Co-Founder & Full-Stack Developer",
+    coverImage: "/images/projects/dhurva/dhurva-tech-mark.png",
+    liveUrl: "https://www.dhurvatech.com",
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "PHP",
+      "MySQL",
+      "React Helmet",
+      "Vercel",
+      "Git Hooks",
+    ],
+    description:
+      "Designed and developed the official company website of Dhurva Tech to showcase its software engineering, web development, and AI/ML services.",
+    detail:
+      "Built a responsive frontend and a PHP-based backend with dynamic portfolio management, implemented SEO optimization using React Helmet, and established a Git Hook-based deployment workflow.",
+    gallery: [],
+  },
+  {
+    slug: "judijadirugi",
+    name: "JudiJadiRugi",
+    subtitle: "YouTube Comment Detection & Human-in-the-Loop Review",
+    category: "AI & Machine Learning",
+    scope: "ai",
+    status: "Unreleased",
+    year: "2025",
+    role: "Independent Full-Stack & ML Developer",
+    coverImage: judiJadiRugiCover,
+    techStack: [
+      "Python",
+      "FastAPI",
+      "Scikit-learn",
+      "Logistic Regression",
+      "XGBoost",
+      "TF-IDF",
+      "Next.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "YouTube Data API",
+    ],
+    description:
+      "A web application that uses natural language processing to detect YouTube comments promoting online gambling. Admins review user-submitted corrections before adding them as labeled data.",
+    detail:
+      "Built a classification pipeline using 10,230 comments, character normalization, obfuscation handling, and TF-IDF features. Logistic Regression outperformed XGBoost, reaching 97.80% accuracy and a 97.30% F1 score.",
+    gallery: [
+      {
+        title: "System Overview",
+        src: "/assets/aistudio/image_6595af86.png",
+        alt: "JudiJadiRugi desktop and mobile interface overview",
+      },
+    ],
+  },
+  {
+    slug: "myunires",
+    name: "MyUnires UMY",
+    subtitle: "University Student Residence Management System",
+    category: "Web Platforms",
+    scope: "web",
+    status: "Unreleased",
     year: "2025",
     role: "Full-Stack Developer",
     coverImage: myuniresCover,
@@ -82,62 +209,9 @@ export const projects: Project[] = [
       "MySQL",
     ],
     description:
-      "A student residence management platform for Universitas Muhammadiyah Yogyakarta, built to support connected workflows for residents and administrators through a role-based system.",
+      "A student residence platform for Universitas Muhammadiyah Yogyakarta that supports Quran memorization tracking, assignments, scoring, leaderboards, learning materials, and residence administration.",
     detail:
-      "Developed collaboratively by a four-person team, with four role-based workflows.",
-    gallery: [
-      { title: "Platform Overview" },
-      { title: "Role-based Dashboard" },
-      { title: "Residence Workflow" },
-    ],
-  },
-  {
-    slug: "bali-cakrawala-geos",
-    name: "Bali Cakrawala Geos",
-    category: "Company Profile, Services & Product Catalog",
-    discipline: "Web Platforms",
-    scope: "web",
-    year: "2025",
-    role: "Full-Stack Web Developer",
-    coverImage: baliCakrawalaCover,
-    techStack: ["Laravel 12", "PHP", "Blade", "Vite", "SQLite"],
-    description:
-      "A company website presenting business information, services, and product offerings. It includes an admin dashboard so the team can manage website content and maintain the product catalog.",
-    gallery: [
-      { title: "Website Overview" },
-      { title: "Services & Products" },
-      { title: "Admin Dashboard" },
-    ],
-  },
-  {
-    slug: "judijadirugi",
-    name: "JudiJadiRugi",
-    category: "YouTube Comment Detection & Human-in-the-Loop Review",
-    discipline: "AI & Machine Learning",
-    scope: "ai",
-    year: "2025",
-    role: "ML & Backend Engineer",
-    coverImage: judiJadiRugiCover,
-    techStack: [
-      "Python",
-      "FastAPI",
-      "Scikit-learn",
-      "Logistic Regression",
-      "TF-IDF",
-      "YouTube API",
-    ],
-    description:
-      "A web-based system for detecting YouTube comments that contain gambling-link promotion. It combines text classification with a human-in-the-loop review process so users can evaluate model predictions and support ongoing improvement.",
-    detail:
-      "The Logistic Regression model achieved 97.85% accuracy on the research dataset.",
-    gallery: [
-      {
-        title: "System Overview",
-        src: "/assets/aistudio/image_6595af86.png",
-        alt: "JudiJadiRugi desktop and mobile interface overview",
-      },
-      { title: "Comment Detection" },
-      { title: "Human Review Queue" },
-    ],
+      "Worked in a four-person team to build workflows for residents, assistant supervisors, supervisors, and admins, including campus email authentication. Recognized as a Top 10 Capstone Project.",
+    gallery: [],
   },
 ];

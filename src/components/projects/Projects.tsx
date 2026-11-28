@@ -172,10 +172,10 @@ export default function Projects() {
                         </span>
 
                         <span className={styles.cardCaption}>
-                          <h3 className={styles.projectName}>{project.name}</h3>
-                          <p className={styles.projectCategory}>
-                            {project.category}
-                          </p>
+                          <span className={styles.projectName}>{project.name}</span>
+                          <span className={styles.projectCategory}>
+                            {project.subtitle}
+                          </span>
                         </span>
                       </button>
                     );

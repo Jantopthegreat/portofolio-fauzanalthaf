@@ -46,6 +46,7 @@
 }
 
 .backButton:focus-visible,
+.liveLink:focus-visible,
 .projectNavButton:focus-visible,
 .galleryArrow:focus-visible,
 .plateTab:focus-visible {
@@ -347,6 +348,19 @@
   font-family: var(--font-luxury-body), Georgia, serif;
   font-size: 14.5px;
   line-height: 1.6;
+}
+
+.liveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.liveLink:hover {
+  color: #ffffff;
 }
 
 @media (max-width: 960px) {
