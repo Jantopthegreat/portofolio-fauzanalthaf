@@ -1,29 +1,63 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import Image from "next/image";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "./projectData";
 import styles from "./ProjectDetail.module.css";
 
 type ProjectDetailProps = {
   project: Project;
+  projectIndex: number;
+  totalProjects: number;
   onBack: () => void;
+  onPreviousProject: () => void;
+  onNextProject: () => void;
 };
 
-export default function ProjectDetail({ project, onBack }: ProjectDetailProps) {
+export default function ProjectDetail({
+  project,
+  projectIndex,
+  totalProjects,
+  onBack,
+  onPreviousProject,
+  onNextProject,
+}: ProjectDetailProps) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
 
-  const showPrevious = () => {
-    setActiveSlide((current) => (current - 1 + project.gallery.length) % project.gallery.length);
-  };
+  const showPrevious = useCallback(() => {
+    setActiveSlide(
+      (current) =>
+        (current - 1 + project.gallery.length) % project.gallery.length
+    );
+  }, [project.gallery.length]);
 
-  const showNext = () => {
+  const showNext = useCallback(() => {
     setActiveSlide((current) => (current + 1) % project.gallery.length);
-  };
+  }, [project.gallery.length]);
 
-  const activeImage = project.gallery[activeSlide];
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onBack();
+      } else if (event.key === "ArrowLeft") {
+        showPrevious();
+      } else if (event.key === "ArrowRight") {
+        showNext();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onBack, showPrevious, showNext]);
+
+  const activeImage = project.gallery[activeSlide] ?? project.gallery[0];
+  const slideKey = `${project.slug}-${activeSlide}`;
+  const canRenderImage =
+    Boolean(activeImage?.src) && !failedSlides[slideKey];
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     pointerStart.current = { x: event.clientX, y: event.clientY };
@@ -43,87 +77,163 @@ export default function ProjectDetail({ project, onBack }: ProjectDetailProps) {
   };
 
   return (
-    <section className={styles.section} id="projects" aria-labelledby="project-detail-title">
-      <div className={styles.topRule} />
-      <button className={styles.backButton} type="button" onClick={onBack}>
-        <span aria-hidden="true">←</span> ALL PROJECTS
-      </button>
+    <div className={styles.detailWrapper}>
+      <div className={styles.topBar}>
+        <button className={styles.backButton} type="button" onClick={onBack}>
+          <ArrowLeft size={16} className={styles.backIcon} aria-hidden="true" />
+          <span>Back to Selected Projects</span>
+        </button>
+
+        <div
+          className={styles.projectSwitcher}
+          aria-label="Browse selected projects"
+        >
+          <button
+            type="button"
+            className={styles.projectNavButton}
+            onClick={onPreviousProject}
+            aria-label="Previous project"
+          >
+            <ChevronLeft size={15} aria-hidden="true" />
+            <span>Prev</span>
+          </button>
+          <span className={styles.projectCounter}>
+            {String(projectIndex + 1).padStart(2, "0")} /{" "}
+            {String(totalProjects).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            className={styles.projectNavButton}
+            onClick={onNextProject}
+            aria-label="Next project"
+          >
+            <span>Next</span>
+            <ChevronRight size={15} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
       <article className={styles.projectRow}>
-        <div
-          className={styles.gallery}
-          aria-label={`${project.name} project gallery`}
-          onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            pointerStart.current = null;
-          }}
-        >
-          <div className={styles.galleryCanvas}>
-            {activeImage?.src ? (
-              <div className={styles.imageSlide}>
-                <Image
-                  src={activeImage.src}
-                  alt={activeImage.alt || `${project.name} — ${activeImage.title}`}
-                  fill
-                  sizes="(max-width: 900px) 92vw, 48vw"
-                  className={styles.detailImage}
-                  draggable={false}
-                />
-              </div>
-            ) : (
-              <div className={styles.albumArtwork}>
-                <div className={styles.artworkTopline}>
-                  <span>PROJECT ARCHIVE</span>
-                  <span>{String(activeSlide + 1).padStart(2, "0")} / {String(project.gallery.length).padStart(2, "0")}</span>
+        <div className={styles.galleryColumn}>
+          <div
+            className={styles.gallery}
+            aria-label={`${project.name} project gallery`}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => {
+              pointerStart.current = null;
+            }}
+          >
+            <div className={styles.galleryCanvas}>
+              {canRenderImage && activeImage?.src ? (
+                <div className={styles.imageSlide}>
+                  <Image
+                    src={activeImage.src}
+                    alt={
+                      activeImage.alt ||
+                      `${project.name} — ${activeImage.title}`
+                    }
+                    fill
+                    sizes="(max-width: 960px) 92vw, 48vw"
+                    className={styles.detailImage}
+                    draggable={false}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFailedSlides((prev) => ({
+                        ...prev,
+                        [slideKey]: true,
+                      }))
+                    }
+                  />
                 </div>
-                <div className={styles.artworkCenter}>
-                  <span className={styles.artworkEyebrow}>SELECTED WORK</span>
+              ) : (
+                <div className={styles.screenshotPlaceholder}>
                   <strong>{project.name}</strong>
-                  <span className={styles.artworkSlide}>{activeImage?.title || "Project Preview"}</span>
+                  <span>{activeImage?.title || "Screenshot Preview"}</span>
                 </div>
-                <div className={styles.artworkBottomline}>
-                  <span>FAUZAN ALTHAF RIANTO</span>
-                  <span>{project.slug.toUpperCase()}</span>
-                </div>
-              </div>
+              )}
+            </div>
+
+            {project.gallery.length > 1 && (
+              <>
+                <button
+                  className={`${styles.galleryArrow} ${styles.previous}`}
+                  type="button"
+                  onClick={showPrevious}
+                  aria-label={`Previous ${project.name} image`}
+                >
+                  <ChevronLeft size={20} aria-hidden="true" />
+                </button>
+                <button
+                  className={`${styles.galleryArrow} ${styles.next}`}
+                  type="button"
+                  onClick={showNext}
+                  aria-label={`Next ${project.name} image`}
+                >
+                  <ChevronRight size={20} aria-hidden="true" />
+                </button>
+              </>
             )}
           </div>
 
-          <button
-            className={`${styles.galleryArrow} ${styles.previous}`}
-            type="button"
-            onClick={showPrevious}
-            aria-label={`Previous ${project.name} image`}
+          <div
+            className={styles.plateRail}
+            role="tablist"
+            aria-label="Gallery views"
           >
-            <span aria-hidden="true">←</span>
-          </button>
-          <button
-            className={`${styles.galleryArrow} ${styles.next}`}
-            type="button"
-            onClick={showNext}
-            aria-label={`Next ${project.name} image`}
-          >
-            <span aria-hidden="true">→</span>
-          </button>
+            {project.gallery.map((item, idx) => (
+              <button
+                key={`${project.slug}-view-${item.title}`}
+                type="button"
+                role="tab"
+                aria-selected={activeSlide === idx}
+                onClick={() => setActiveSlide(idx)}
+                className={`${styles.plateTab} ${
+                  activeSlide === idx ? styles.plateTabActive : ""
+                }`}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className={styles.projectInfo}>
-          <div className={styles.projectHeading}>
-            <h2 id="project-detail-title">{project.name}</h2>
-            <h3>{project.category}</h3>
+          <div>
+            <div className={styles.projectHeading}>
+              <h2 id="project-detail-title">{project.name}</h2>
+              <h3>{project.category}</h3>
+            </div>
+
+            <div className={styles.hairlineRule} aria-hidden="true" />
+
+            <div className={styles.projectDescription}>
+              <h4 className={styles.sectionLabel}>About the Project</h4>
+              <p className={styles.prose}>{project.description}</p>
+              {project.detail && (
+                <p className={styles.detailProse}>{project.detail}</p>
+              )}
+            </div>
           </div>
 
-          <div className={styles.projectDescription}>
-            <h4>Tech Stack</h4>
-            <p className={styles.techStack}>{project.techStack.join(" · ")}</p>
-
-            <h4>About the Project</h4>
-            <p>{project.description}</p>
-            {project.detail && <p className={styles.projectDetail}>{project.detail}</p>}
-          </div>
+          <dl className={styles.specList}>
+            <div className={styles.specItem}>
+              <dt className={styles.specTerm}>Role</dt>
+              <dd className={styles.specValue}>{project.role}</dd>
+            </div>
+            <div className={styles.specItem}>
+              <dt className={styles.specTerm}>Year</dt>
+              <dd className={styles.specValue}>{project.year}</dd>
+            </div>
+            <div className={`${styles.specItem} ${styles.specItemFull}`}>
+              <dt className={styles.specTerm}>Tech Stack</dt>
+              <dd className={styles.specValue}>
+                {project.techStack.join(" · ")}
+              </dd>
+            </div>
+          </dl>
         </div>
       </article>
-    </section>
+    </div>
   );
 }

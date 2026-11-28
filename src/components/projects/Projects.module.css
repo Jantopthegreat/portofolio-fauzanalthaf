@@ -1,31 +1,88 @@
 .section {
+  position: relative;
   width: 100%;
-  padding: 0 clamp(20px, 3.2vw, 58px) clamp(76px, 9vw, 140px);
-  background: #f7f6f2;
-  color: #111;
+  padding: clamp(56px, 7vw, 100px) clamp(20px, 4.2vw, 72px)
+    clamp(88px, 10vw, 140px);
+  background: #14110f;
+  color: #eae2d5;
+  overflow: hidden;
+}
+
+.inner {
+  width: min(100%, 1440px);
+  margin: 0 auto;
 }
 
 .sectionHeader {
-  display: grid;
-  min-height: clamp(112px, 12vw, 166px);
-  margin-bottom: clamp(24px, 2.4vw, 38px);
-  place-items: center;
-  border-top: 1px solid #171717;
-  border-bottom: 1px solid #171717;
-  text-align: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: clamp(20px, 2.6vw, 32px) 0;
+  border-top: 1px solid rgba(218, 204, 182, 0.16);
+  border-bottom: 1px solid rgba(218, 204, 182, 0.14);
 }
 
-.sectionHeader h2 {
+.sectionTitle {
   margin: 0;
-  font-size: clamp(25px, 2.15vw, 34px);
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  color: #ede6da;
+  font-family: var(--font-luxury-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 6px 24px;
+  flex-wrap: wrap;
+}
+
+.filterTab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: #8f8578;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.filterTab:hover {
+  color: #e6ddd0;
+}
+
+.filterTabActive {
+  color: #ede6da;
+  border-bottom-color: #b99a6b;
+}
+
+.filterTab:focus-visible {
+  outline: 2px solid #b99a6b;
+  outline-offset: 4px;
 }
 
 .projectGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(18px, 1.55vw, 30px);
+  gap: clamp(26px, 2.2vw, 38px);
+  margin-top: clamp(32px, 3.6vw, 52px);
 }
 
 .projectCard {
@@ -41,257 +98,274 @@
   cursor: pointer;
 }
 
-.projectCover {
-  position: relative;
-  display: flex;
-  width: 100%;
-  aspect-ratio: 0.8 / 1;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  padding: clamp(13px, 1.3vw, 21px);
-  isolation: isolate;
-  color: #f5f0e7;
-  transition: transform 350ms ease, filter 350ms ease;
+.projectCard:focus-visible {
+  outline: 2px solid #b99a6b;
+  outline-offset: 6px;
 }
 
-.projectCover::before,
-.projectCover::after {
+/* -----------------------------------------
+   Vinyl Record Stage (LP Sleeve + Disc)
+   ----------------------------------------- */
+
+.vinylStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1.2 / 1;
+  isolation: isolate;
+}
+
+/* Grooved vinyl disc peeking from behind the right edge of the sleeve */
+.vinylDisc {
   position: absolute;
   z-index: 1;
-  content: "";
+  top: 50%;
+  left: 16%;
+  width: 74%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  transform: translate(0, -50%) rotate(0deg);
+  background:
+    conic-gradient(
+      from 34deg,
+      transparent 0deg 26deg,
+      rgba(235, 224, 206, 0.08) 44deg,
+      rgba(245, 236, 220, 0.13) 52deg,
+      rgba(235, 224, 206, 0.05) 64deg,
+      transparent 88deg 204deg,
+      rgba(235, 224, 206, 0.07) 222deg,
+      rgba(245, 236, 220, 0.12) 232deg,
+      rgba(235, 224, 206, 0.04) 244deg,
+      transparent 272deg 360deg
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      rgba(255, 250, 240, 0.035) 0px,
+      rgba(255, 250, 240, 0.035) 1px,
+      rgba(8, 7, 6, 0.94) 1.5px,
+      rgba(15, 13, 11, 0.98) 3.5px
+    ),
+    radial-gradient(circle at center, #14110f 0%, #090807 72%, #050404 100%);
+  border: 1px solid rgba(218, 204, 182, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
-.projectCover::before {
-  inset: 10px;
-  border: 1px solid rgba(246, 241, 230, 0.28);
+.vinylDisc::before {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid rgba(218, 204, 182, 0.08);
+  content: "";
 }
 
-.projectCover::after {
-  inset: 18px;
-  border: 1px solid rgba(246, 241, 230, 0.12);
+/* Muted archival parchment/taupe LP center label */
+.vinylLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at center,
+    #b7a68d 0%,
+    #8c7b63 78%,
+    #6e604c 100%
+  );
+  border: 2px solid #221c16;
+  box-shadow: inset 0 0 0 3px rgba(20, 17, 15, 0.3);
+}
+
+.vinylLabel::after {
+  width: 20%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #14110f;
+  border: 1px solid rgba(218, 204, 182, 0.3);
+  content: "";
+}
+
+.projectCard:hover .vinylDisc,
+.projectCard:focus-visible .vinylDisc {
+  transform: translate(10%, -50%) rotate(28deg);
+}
+
+/* 1:1 Collector LP Jacket — image only, zero text overlay */
+.lpSleeve {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #1c1714;
+  border: 1px solid rgba(218, 204, 182, 0.18);
+  box-shadow:
+    12px 10px 26px rgba(0, 0, 0, 0.68),
+    inset 4px 0 8px rgba(0, 0, 0, 0.45),
+    inset -3px 0 7px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard:hover .lpSleeve,
+.projectCard:focus-visible .lpSleeve {
+  transform: translateX(-3px);
+  border-color: rgba(185, 154, 107, 0.52);
+  box-shadow:
+    16px 14px 32px rgba(0, 0, 0, 0.78),
+    inset 4px 0 8px rgba(0, 0, 0, 0.45),
+    inset -3px 0 7px rgba(0, 0, 0, 0.5);
 }
 
 .coverImage {
-  z-index: 0;
   object-fit: cover;
-  transition: transform 350ms ease;
+  filter: contrast(1.02) brightness(0.95);
+  transition:
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .projectCard:hover .coverImage,
 .projectCard:focus-visible .coverImage {
-  transform: scale(1.035);
+  transform: scale(1.03);
+  filter: contrast(1.04) brightness(1);
 }
 
-.coverHaloIna {
-  background:
-    radial-gradient(ellipse at 50% 44%, rgba(230, 197, 157, 0.27), transparent 35%),
-    linear-gradient(145deg, #7a6757 0%, #3f5148 49%, #1d2927 100%);
+/* Subtle physical LP jacket edge shading (spine + opening lip) */
+.sleeveLighting {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow:
+    inset 5px 0 10px rgba(0, 0, 0, 0.45),
+    inset -3px 0 8px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 248, 236, 0.06);
 }
 
-.coverMyUnires {
-  background:
-    radial-gradient(ellipse at 54% 38%, rgba(218, 217, 195, 0.2), transparent 38%),
-    linear-gradient(145deg, #666d72 0%, #313b46 52%, #1d242c 100%);
-}
-
-.coverBali {
-  background:
-    radial-gradient(ellipse at 48% 40%, rgba(235, 213, 169, 0.25), transparent 40%),
-    linear-gradient(145deg, #a38b69 0%, #665e4d 48%, #373b32 100%);
-}
-
-.coverJudiJadiRugi {
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(186, 155, 119, 0.19), transparent 38%),
-    linear-gradient(145deg, #62554d 0%, #352e2d 53%, #171717 100%);
-}
-
-.coverTopline,
-.coverBottomline {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: clamp(7px, 0.58vw, 10px);
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  line-height: 1.4;
-}
-
-.coverTopline span:first-child,
-.coverBottomline span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.coverArtwork {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: clamp(9px, 1vw, 15px);
-  padding: 16px 6px;
-  text-align: center;
-}
-
-.coverEyebrow {
-  font-size: clamp(8px, 0.65vw, 11px);
-  font-weight: 600;
-  letter-spacing: 0.23em;
-}
-
-.coverArtwork strong {
-  max-width: 100%;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(25px, 2.5vw, 43px);
-  font-weight: 400;
-  line-height: 0.98;
-  overflow-wrap: anywhere;
-}
-
-.coverCategory {
-  max-width: 82%;
-  font-size: clamp(8px, 0.7vw, 11px);
-  line-height: 1.45;
-  opacity: 0.82;
+.coverFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: linear-gradient(155deg, #251f1b 0%, #161210 100%);
 }
 
 .cardCaption {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding-top: 14px;
-}
-
-.projectName,
-.projectCategory {
-  display: block;
+  padding: 15px 2px 4px;
 }
 
 .projectName {
-  font-size: clamp(14px, 1.05vw, 19px);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
+  margin: 0;
+  color: #ede6da;
+  font-family: var(--font-luxury-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 1.35vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard:hover .projectName,
+.projectCard:focus-visible .projectName {
+  color: #ffffff;
 }
 
 .projectCategory {
-  color: #62605b;
-  font-size: clamp(11px, 0.82vw, 14px);
-  font-weight: 500;
-  line-height: 1.45;
+  margin: 0;
+  color: #9b9082;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
-.projectCard:hover .projectCover,
-.projectCard:focus-visible .projectCover {
-  filter: saturate(1.08);
-  transform: translateY(-5px);
-}
-
-.projectCard:focus-visible {
-  outline: 2px solid #8b6c3f;
-  outline-offset: 5px;
-}
-
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
   .projectGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 34px 22px;
-  }
-
-  .projectCover {
-    aspect-ratio: 0.88 / 1;
-  }
-
-  .coverTopline,
-  .coverBottomline {
-    font-size: 9px;
-  }
-
-  .coverArtwork strong {
-    font-size: clamp(30px, 5vw, 48px);
-  }
-
-  .projectName {
-    font-size: clamp(15px, 2vw, 19px);
-  }
-
-  .projectCategory {
-    font-size: clamp(12px, 1.45vw, 14px);
+    gap: 36px 28px;
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 768px) {
   .section {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding: 40px 16px 64px;
+  }
+
+  .sectionTitle {
+    font-size: clamp(1.75rem, 5.2vw, 2.4rem);
+  }
+
+  .filterTab {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 36px 14px 56px;
   }
 
   .sectionHeader {
-    min-height: 104px;
-    margin-bottom: 20px;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .sectionTitle {
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+  }
+
+  .filterBar {
+    gap: 4px 16px;
+  }
+
+  .filterTab {
+    font-size: 12.5px;
   }
 
   .projectGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 12px;
+    gap: 22px 14px;
+    margin-top: 24px;
   }
 
-  .projectCover {
-    aspect-ratio: 0.78 / 1;
-    padding: 11px;
-  }
-
-  .projectCover::before {
-    inset: 7px;
-  }
-
-  .projectCover::after {
-    inset: 12px;
-  }
-
-  .coverTopline,
-  .coverBottomline {
-    font-size: 6px;
-    letter-spacing: 0.09em;
-  }
-
-  .coverArtwork {
-    gap: 8px;
-    padding: 10px 3px;
-  }
-
-  .coverEyebrow,
-  .coverCategory {
-    font-size: 7px;
-  }
-
-  .coverArtwork strong {
-    font-size: clamp(20px, 6vw, 29px);
+  .vinylStage {
+    max-width: none;
   }
 
   .cardCaption {
-    gap: 4px;
-    padding-top: 10px;
+    padding: 10px 2px 2px;
+    gap: 3px;
   }
 
   .projectName {
-    font-size: 12px;
+    font-size: clamp(1.02rem, 3.8vw, 1.25rem);
+    line-height: 1.2;
   }
 
   .projectCategory {
-    font-size: 10px;
+    font-size: 11.5px;
+    line-height: 1.42;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projectCover {
+  .filterTab,
+  .vinylDisc,
+  .lpSleeve,
+  .coverImage,
+  .projectName {
     transition: none;
   }
 }

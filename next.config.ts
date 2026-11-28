@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: "standalone",
+  allowedDevOrigins: ["*.asia-east1.run.app"],
   experimental: {
     agentFeedback: true,
   },

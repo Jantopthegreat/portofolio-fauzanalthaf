@@ -1,0 +1,607 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: clamp(56px, 7vw, 108px) clamp(20px, 4.2vw, 72px)
+    clamp(96px, 11vw, 152px);
+  background: #14110f;
+  color: #ede6da;
+  overflow: hidden;
+}
+
+.cabinet {
+  width: min(100%, 1380px);
+  margin: 0 auto;
+  padding: clamp(24px, 3.4vw, 48px);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 236, 210, 0.012) 0px,
+      rgba(255, 236, 210, 0.012) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(170deg, #1b1511 0%, #14100d 60%, #100d0a 100%);
+  border: 1px solid rgba(168, 139, 94, 0.22);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 240, 214, 0.06);
+}
+
+.header {
+  padding-bottom: clamp(18px, 2.2vw, 26px);
+  border-bottom: 1px solid rgba(168, 139, 94, 0.22);
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #efe7da;
+  font-family: var(--font-luxury-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.1rem, 3.5vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: stretch;
+  gap: clamp(28px, 3.4vw, 48px);
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.columnHeading {
+  margin: 0 0 16px;
+  color: #b49b72;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* -----------------------------------------
+   LEFT: Beveled Brass & Ebony Work Experience Plaque
+   ----------------------------------------- */
+
+.workColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brassBevel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  padding: 6px;
+  background: linear-gradient(
+    135deg,
+    #8c7249 0%,
+    #5f4b2d 28%,
+    #9c8055 54%,
+    #524026 80%,
+    #7f6640 100%
+  );
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 240, 210, 0.25);
+}
+
+.plaqueBody {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 3.2vw, 44px);
+  background:
+    radial-gradient(
+      ellipse at 25% 15%,
+      rgba(168, 139, 94, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(160deg, #161210 0%, #0f0c0a 100%);
+  border: 1px solid rgba(168, 139, 94, 0.26);
+}
+
+.screw {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #c9ad7c 0%,
+    #8a6f44 62%,
+    #4e3c22 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(30, 22, 14, 0.5);
+  pointer-events: none;
+}
+
+.screw::after {
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  right: 18%;
+  height: 1.5px;
+  background: #2b2013;
+  transform: translateY(-50%) rotate(-32deg);
+  content: "";
+}
+
+.screwTL {
+  top: 12px;
+  left: 12px;
+}
+
+.screwTR {
+  top: 12px;
+  right: 12px;
+}
+
+.screwTL::after,
+.screwBR::after {
+  transform: translateY(-50%) rotate(28deg);
+}
+
+.screwBL {
+  bottom: 12px;
+  left: 12px;
+}
+
+.screwBR {
+  bottom: 12px;
+  right: 12px;
+}
+
+.plaqueMeta {
+  margin: 0;
+  color: #b49b72;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plaqueRole {
+  margin: 14px 0 0;
+  color: #f2eadc;
+  font-family: var(--font-luxury-display), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 2.3vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.plaqueOrg {
+  margin: 6px 0 0;
+  color: #c2b5a2;
+  font-family: var(--font-luxury-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+}
+
+.plaqueRule {
+  width: 48px;
+  height: 1px;
+  margin: 20px 0;
+  background: rgba(180, 155, 114, 0.45);
+}
+
+.plaqueSummary {
+  margin: 0;
+  color: #d6cdbf;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 52ch;
+}
+
+/* -----------------------------------------
+   RIGHT: Brass Hook Rail + 4 Leather Key-Fobs + Velvet Photo Tray
+   ----------------------------------------- */
+
+.orgColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.keyRack {
+  position: relative;
+  padding: 14px 8px 0;
+}
+
+.brassRod {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    #c6aa7b 0%,
+    #8d7247 55%,
+    #524026 100%
+  );
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+}
+
+.brassRod::before,
+.brassRod::after {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6e5735, #b49668, #5c482b);
+  transform: translateY(-50%);
+  content: "";
+}
+
+.brassRod::before {
+  left: -4px;
+}
+
+.brassRod::after {
+  right: -4px;
+}
+
+.fobGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+  padding: 0 6px;
+}
+
+.fobButton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fobButton:hover {
+  transform: rotate(-1.5deg) translateY(2px);
+}
+
+.fobButtonActive {
+  transform: translateY(4px);
+}
+
+.fobButtonActive:hover {
+  transform: translateY(4px);
+}
+
+.fobButton:focus-visible {
+  outline: 2px solid #b99a6b;
+  outline-offset: 4px;
+}
+
+.fobRing {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-top: -3px;
+  border-radius: 50%;
+  border: 2.5px solid #9f8356;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.fobRing::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 5px;
+  height: 6px;
+  background: #8c7249;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.fobBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 120px;
+  margin-top: 3px;
+  padding: 14px 10px 14px;
+  background: linear-gradient(165deg, #251c17 0%, #17120e 100%);
+  border: 1px solid rgba(168, 139, 94, 0.24);
+  border-radius: 10px 10px 24px 24px;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 4px rgba(20, 15, 12, 0.45);
+  text-align: center;
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fobBody::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(180, 155, 114, 0.18);
+  border-radius: 7px 7px 20px 20px;
+  content: "";
+  pointer-events: none;
+}
+
+.fobButton:hover .fobBody {
+  border-color: rgba(185, 154, 107, 0.52);
+}
+
+.fobButtonActive .fobBody {
+  background: linear-gradient(165deg, #32241c 0%, #1e1611 100%);
+  border-color: rgba(196, 162, 108, 0.72);
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.68),
+    0 0 20px rgba(168, 139, 94, 0.14),
+    inset 0 0 0 4px rgba(20, 15, 12, 0.35);
+}
+
+.fobRivet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #cbb082, #7a603a);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.fobOrgName {
+  margin-top: 8px;
+  color: #ebe3d6;
+  font-family: var(--font-luxury-display), Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fobYears {
+  margin-top: 6px;
+  color: #958879;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fobButtonActive .fobYears {
+  color: #c5ad85;
+}
+
+/* Velvet Tray below Key-Rack holding Photo Frame + Text */
+.velvetTray {
+  position: relative;
+  flex: 1;
+  margin-top: 22px;
+  padding: clamp(20px, 2.4vw, 30px);
+  background: #110d0b;
+  border: 1px solid rgba(168, 139, 94, 0.22);
+  box-shadow: inset 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.trayGrid {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.photoMat {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #231c17;
+  border: 1px solid rgba(168, 139, 94, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.photoInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(155deg, #1b1511 0%, #120e0b 100%);
+  border: 1px solid rgba(168, 139, 94, 0.12);
+}
+
+.orgPhoto {
+  object-fit: cover;
+  filter: sepia(0.1) contrast(1.03);
+}
+
+.photoPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  color: #8f8273;
+  text-align: center;
+}
+
+.photoPlaceholderLabel {
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: #9e9080;
+}
+
+.trayContent {
+  min-width: 0;
+}
+
+.trayMeta {
+  margin: 0;
+  color: #b49b72;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trayTitle {
+  margin: 8px 0 0;
+  color: #f1eadc;
+  font-family: var(--font-luxury-display), Georgia, serif;
+  font-size: clamp(1.4rem, 1.85vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.trayRole {
+  margin: 4px 0 0;
+  color: #c2b5a2;
+  font-family: var(--font-luxury-display), Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.traySummary {
+  margin: 14px 0 0;
+  color: #d6cdbf;
+  font-family: var(--font-luxury-body), Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .trayGrid {
+    grid-template-columns: minmax(112px, 0.42fr) minmax(0, 0.58fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .trayTitle {
+    margin-top: 5px;
+    font-size: 1.22rem;
+  }
+
+  .trayRole {
+    font-size: 1rem;
+  }
+
+  .traySummary {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding: 32px 14px 48px;
+  }
+
+  .cabinet {
+    padding: 18px 14px;
+  }
+
+  .sectionTitle {
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+  }
+
+  .layout {
+    gap: 26px;
+    margin-top: 22px;
+  }
+
+  .plaqueBody {
+    padding: 22px 18px;
+  }
+
+  .plaqueRole {
+    font-size: 1.45rem;
+  }
+
+  .plaqueOrg {
+    font-size: 1.05rem;
+  }
+
+  .plaqueSummary {
+    font-size: 13.5px;
+    line-height: 1.62;
+  }
+
+  .keyRack {
+    padding: 4px 0 0;
+  }
+
+  .brassRod {
+    display: none;
+  }
+
+  .fobGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 0;
+  }
+
+  .fobRing {
+    margin-top: 0;
+  }
+
+  .fobBody {
+    min-height: 92px;
+    padding: 10px 8px;
+  }
+
+  .fobOrgName {
+    font-size: 13px;
+  }
+
+  .velvetTray {
+    margin-top: 16px;
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .trayGrid {
+    grid-template-columns: minmax(96px, 0.38fr) minmax(0, 0.62fr);
+    gap: 12px;
+  }
+
+  .photoPlaceholderLabel {
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fobButton,
+  .fobBody {
+    transition: none;
+  }
+
+  .fobButton:hover {
+    transform: none;
+  }
+}

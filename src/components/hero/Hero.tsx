@@ -1,5 +1,13 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import styles from "./Hero.module.css";
+
+const mobileDirectory = [
+  { label: "About Me", href: "#about" },
+  { label: "Selected Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Hero() {
   return (
@@ -148,37 +156,45 @@ export default function Hero() {
           <a
             href="#projects"
             className={`${styles.frameLink} ${styles.projectLink}`}
-            aria-label="Explore The Discography"
+            aria-label="Explore Selected Projects"
           >
-            <span className={styles.frameHint}>THE DISCOGRAPHY ↗</span>
+            <span className={styles.frameHint}>PROJECTS ↗</span>
           </a>
         </div>
-        {/* Mobile navigation */}
-        <nav className={styles.mobileNav} aria-label="Portfolio navigation">
-          {/* LEFT — About Me */}
-          <div className={styles.mobileNavLeft}>
-            <a href="#about" className={styles.mobileNavLink}>
-              <span className={styles.mobileNavArrow}>←</span>
-              <span>ABOUT ME</span>
-            </a>
-          </div>
-
-          {/* RIGHT — Certifications & Projects */}
-          <div className={styles.mobileNavRight}>
-            <a href="#certifications" className={styles.mobileNavLink}>
-              <span>CERTIFICATIONS</span>
-              <span className={styles.mobileNavArrow}>→</span>
-            </a>
-
-            <a href="#projects" className={styles.mobileNavLink}>
-              <span>PROJECTS</span>
-              <span className={styles.mobileNavArrow}>→</span>
-            </a>
-          </div>
-        </nav>
       </div>
 
+      {/* Desktop floating signature */}
       <div className={styles.signature}>Fauzan Althaf Rianto</div>
+
+      {/* Tablet & Mobile editorial gallery plinth below the uncropped 16:9 scene */}
+      <div className={styles.mobilePlinth}>
+        <div className={styles.mobileIdentity}>
+          <p className={styles.mobileSignature}>Fauzan Althaf Rianto</p>
+          <p className={styles.mobileRole}>
+            Full-Stack Web Developer &amp; Applied AI/ML Engineer
+          </p>
+        </div>
+
+        <nav
+          className={styles.mobileDirectory}
+          aria-label="Portfolio sections"
+        >
+          {mobileDirectory.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={styles.mobileDirectoryLink}
+            >
+              <span>{item.label}</span>
+              <ArrowRight
+                size={15}
+                className={styles.mobileDirectoryArrow}
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </nav>
+      </div>
     </section>
   );
 }
