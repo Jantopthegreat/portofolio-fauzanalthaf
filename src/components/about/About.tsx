@@ -30,7 +30,7 @@ export default function About() {
           </div>
 
           <h1 id="about-headline" className={styles.headline}>
-            <span>BUILDING SOFTWARE.</span>
+            <span>FRESH GRADUATE WITH </span>
             <span>ENGINEERING</span>
             <span>INTELLIGENCE.</span>
           </h1>
@@ -54,15 +54,15 @@ export default function About() {
 
             <p>
               I&apos;m a software engineer, AI/ML engineer, and co-founder of
-              Dhurva Tech. I coordinated a four-person team that delivered
-              three client web applications from requirements to production.
+              Dhurva Tech. I coordinated a four-person team that delivered three
+              client web applications from requirements to production.
             </p>
 
             <p>
               My applied AI work spans predictive modeling, natural language
               processing, generative AI, and computer vision research. For
-              HaloIna, I benchmarked six classifiers and integrated the
-              selected model into a live postpartum depression screening workflow.
+              HaloIna, I benchmarked six classifiers and integrated the selected
+              model into a live postpartum depression screening workflow.
             </p>
 
             <div className={styles.education}>
