@@ -67,8 +67,7 @@ export default function About() {
               records to achieving 97.80% accuracy in NLP-based comment
               detection, I focus on building technology that delivers measurable
               results. My expertise is backed by national and international
-              certifications and research accepted for presentation at IEEE
-              IoTaIS 2026.
+              certifications and research submitted at ICELTiCS 2026.
             </p>
 
             <div className={styles.education}>
