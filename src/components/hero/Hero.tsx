@@ -7,7 +7,6 @@ const mobileDirectory = [
   { label: "Selected Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Hero() {
@@ -176,10 +175,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <nav
-          className={styles.mobileDirectory}
-          aria-label="Portfolio sections"
-        >
+        <nav className={styles.mobileDirectory} aria-label="Portfolio sections">
           {mobileDirectory.map((item) => (
             <a
               key={item.href}
