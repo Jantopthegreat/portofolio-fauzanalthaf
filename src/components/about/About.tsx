@@ -52,16 +52,23 @@ export default function About() {
             <h2 className={styles.articleTitle}>Meet Fauzan Althaf Rianto</h2>
 
             <p>
-              I&apos;m a software engineer, AI/ML engineer, and co-founder of
-              Dhurva Tech. I coordinated a four-person team that delivered three
-              client web applications from requirements to production.
+              I&apos;m a Software Engineer, AI/ML Engineer, and Researcher with
+              a degree in Information Technology from Universitas Muhammadiyah
+              Yogyakarta, graduating Cum Laude with a GPA of 3.56/4.00. As a
+              Co-Founder of Dhurva Tech, I work at the intersection of software
+              engineering, artificial intelligence, and business needs, turning
+              complex problems into practical digital solutions.
             </p>
 
             <p>
-              My applied AI work spans predictive modeling, natural language
-              processing, generative AI, and computer vision research. For
-              HaloIna, I benchmarked six classifiers and integrated the selected
-              model into a live postpartum depression screening workflow.
+              My experience spans end-to-end software development, predictive
+              modeling, NLP, Generative AI, and Computer Vision research. From
+              developing a healthcare AI application supporting over 100 patient
+              records to achieving 97.80% accuracy in NLP-based comment
+              detection, I focus on building technology that delivers measurable
+              results. My expertise is backed by national and international
+              certifications and research accepted for presentation at IEEE
+              IoTaIS 2026.
             </p>
 
             <div className={styles.education}>
