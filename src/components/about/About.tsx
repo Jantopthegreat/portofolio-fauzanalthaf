@@ -31,8 +31,7 @@ export default function About() {
 
           <h1 id="about-headline" className={styles.headline}>
             <span>FRESH GRADUATE WITH </span>
-            <span>ENGINEERING</span>
-            <span>INTELLIGENCE.</span>
+            <span>4 LIVE WEBSITES & 5 AI/ML PROJECT</span>
           </h1>
         </header>
 
