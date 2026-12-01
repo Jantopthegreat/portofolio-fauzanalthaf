@@ -59,11 +59,12 @@ export const projects: Project[] = [
       "Uvicorn",
       "Joblib",
     ],
-    description:
-      "A web application that screens for early risk of postpartum depression and helps patients find nearby community health centers. It supports separate workflows for patients, midwives, and super admins.",
-    detail:
-      "Built the machine learning pipeline and benchmarked six classifiers. Logistic Regression achieved a mean ROC-AUC of 0.856 in the final recorded experiment. Integrated the model through FastAPI into a live application supporting more than 100 maternal records.",
-    gallery: [
+   description:
+  "An AI-powered healthcare web application designed to support early screening of postpartum depression through machine learning. HaloIna provides dedicated workflows for patients, midwives, and super admins, with Google Maps integration to help patients locate nearby community health centers.",
+
+  detail:
+  "Developed an end-to-end machine learning pipeline using 3,000+ Indonesia Family Life Survey (IFLS) records, incorporating data preprocessing, feature engineering, SHAP-based feature selection, and Borderline-SMOTE to address class imbalance. Benchmarked six classification algorithms: Logistic Regression, Random Forest, XGBoost, CatBoost, K-Nearest Neighbors (KNN), and Support Vector Machine (SVM). Applied Stratified 5-Fold Cross-Validation, Optuna-based hyperparameter tuning, and threshold optimization, selecting Logistic Regression with a mean ROC-AUC of 0.856. Integrated the selected model through FastAPI into a full-stack application using React, TypeScript, MySQL, and Prisma ORM. Deployed the system on an Ubuntu VPS using Nginx and Uvicorn, supporting screening for more than 100 maternal records.",
+  gallery: [
       {
         title: "Product Overview",
         src: "/images/projects/haloina/haloina1.png",
