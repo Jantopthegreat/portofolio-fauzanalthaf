@@ -67,13 +67,23 @@ export const projects: Project[] = [
   gallery: [
       {
         title: "Product Overview",
-        src: "/images/projects/haloina/haloina1.png",
+        src: "/images/projects/haloina/haloina1.webp",
         alt: "HaloIna landing page for postpartum mental health screening",
       },
       {
         title: "Consultation & Midwife Support",
-        src: "/images/projects/haloina/haloina3.png",
+        src: "/images/projects/haloina/haloina3.webp",
         alt: "HaloIna midwife consultation and support section",
+      },
+      {
+        title: "Patient Dashboard",
+        src: "/images/projects/haloina/haloina2.webp",
+        alt: "HaloIna patient dashboard for mental health tracking",
+      },
+            {
+        title: "Patient Dashboard",
+        src: "/images/projects/haloina/haloina4.webp",
+        alt: "Nearest Puskesmas",
       },
     ],
   },
