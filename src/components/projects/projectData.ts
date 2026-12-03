@@ -103,7 +103,28 @@ export const projects: Project[] = [
       "A responsive website for a surveying and mapping business, showcasing its services and a dynamic product catalog.",
     detail:
       "Built an authenticated dashboard so the client could manage site content and product listings independently. Integrated WhatsApp for customer inquiries.",
-    gallery: [],
+    gallery: [
+      {
+        title: "Company Profile",
+        src: "/images/projects/balicakrawala/balicakrawala1.webp",
+        alt: "Bali Cakrawala Geosurvey Home",
+      },
+      {
+        title: "Services",
+        src: "/images/projects/balicakrawala/balicakrawala2.webp",
+        alt: "Bali Cakrawala Geosurvey partners section",
+      },
+      {
+        title: "Product Catalog",
+        src: "/images/projects/balicakrawala/balicakrawala3.webp",
+        alt: "Bali Cakrawala Geosurvey services section",
+      },
+      {
+        title: "Contact Us",
+        src: "/images/projects/balicakrawala/balicakrawala4.webp",
+        alt: "Bali Cakrawala Geosurvey product catalog section",
+      }
+    ],
   },
   {
     slug: "transkudamas88",
@@ -137,7 +158,13 @@ export const projects: Project[] = [
       "A document question-answering application that lets users find information in Indonesian-language documents through natural-language queries.",
     detail:
       "Built a full-stack Next.js application with a retrieval-augmented generation pipeline and the Google Gemini API to ground answers in relevant document content.",
-    gallery: [],
+    gallery: [
+      {
+        title: "DocuMind ID Interface",
+        src: "/images/projects/documind/documind1.webp",
+        alt: "DocuMind ID homepage",
+      }
+    ],
   },
   {
     slug: "dhurva-tech",
@@ -197,6 +224,16 @@ export const projects: Project[] = [
         title: "System Overview",
         src: "/assets/aistudio/image_6595af86.png",
         alt: "JudiJadiRugi desktop and mobile interface overview",
+      },
+            {
+        title: "System Overview",
+        src: "/assets/aistudio/judijadirugi1.webp",
+        alt: "JudiJadiRugi homepage",
+      },
+            {
+        title: "System Overview",
+        src: "/assets/aistudio/judijadirugi2.webp",
+        alt: "JudiJadiRugi scan results",
       },
     ],
   },
