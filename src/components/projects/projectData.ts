@@ -260,12 +260,12 @@ The project explores how machine learning and human oversight can work together 
       },
             {
         title: "System Overview",
-        src: "/assets/aistudio/judijadirugi1.webp",
+        src: "/images/projects/judijadirugi/judijadirugi1.webp",
         alt: "JudiJadiRugi homepage",
       },
             {
         title: "System Overview",
-        src: "/assets/aistudio/judijadirugi2.webp",
+        src: "/images/projects/judijadirugi/judijadirugi2.webp",
         alt: "JudiJadiRugi scan results",
       },
     ],
