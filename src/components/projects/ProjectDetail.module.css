@@ -308,6 +308,7 @@
 }
 
 .detailProse {
+  white-space: pre-line;
   margin: 0;
   color: #b6ab9d;
   font-family: var(--font-luxury-body), Georgia, serif;
