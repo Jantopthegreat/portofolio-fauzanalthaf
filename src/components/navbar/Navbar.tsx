@@ -8,7 +8,10 @@ const leftLinks = [
   { label: "Projects", href: "#projects" },
 ];
 
-const rightLinks = [{ label: "Experience", href: "#experience" }];
+const rightLinks = [
+  { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);

@@ -61,13 +61,9 @@ export const projects: Project[] = [
     ],
     description:
       "HaloIna is an AI-powered healthcare web application designed to support early risk screening of postpartum depression. The platform connects patients, midwives, and super admins through dedicated role-based workflows, enabling maternal mental health screening and helping patients locate nearby community health centers through Google Maps integration.",
-    detail: `Developed an end-to-end machine learning pipeline using 3,000+ source records from the Indonesia Family Life Survey (IFLS). The development process involved missing value imputation, categorical encoding, feature scaling, feature engineering, and SHAP-based feature selection, retaining 16 features for model development.
+    detail: `Built a screening pipeline from 3,000+ IFLS source records and benchmarked six classifiers with stratified 5-fold cross-validation. The final pipeline used 16 features and applied Borderline-SMOTE and class weighting where applicable to address a reported 77.6% to 22.4% class imbalance. The project’s reported methodology included SHAP feature selection and Optuna tuning.
 
-Addressed a reported class imbalance of 77.6% to 22.4% using Borderline-SMOTE and class weighting where applicable. Benchmarked six classification algorithms: Logistic Regression, Random Forest, XGBoost, CatBoost, K-Nearest Neighbors (KNN), and Support Vector Machine (SVM). Used Stratified 5-Fold Cross-Validation, Optuna-tuned hyperparameters, and decision threshold optimization.
-
-In the final recorded experiment, Logistic Regression achieved the highest mean ROC-AUC of 0.856, with a mean accuracy of 81.93%, precision of 58.15%, recall of 70.77%, and F1-score of 63.56%. The selected model used a decision threshold of 0.57 and was serialized using Joblib for application integration.
-
-Integrated the model through FastAPI into a full-stack healthcare application built with React, TypeScript, MySQL, and Prisma ORM. Implemented frontend and backend input validation to maintain consistency between application inputs and the model preprocessing pipeline. Deployed the application on an Ubuntu VPS using Nginx and Uvicorn, supporting screening workflows with more than 100 maternal records.`,
+Logistic regression led the recorded experiment with a mean ROC-AUC of 0.856. At a 0.57 threshold, it averaged 81.93% accuracy, 58.15% precision, 70.77% recall, and 63.56% F1. I exported the model with Joblib and deployed it through FastAPI on an Ubuntu VPS, supporting screening workflows with more than 100 maternal records.`,
     gallery: [
       {
         title: "Product Overview",
@@ -105,13 +101,9 @@ Integrated the model through FastAPI into a full-stack healthcare application bu
     techStack: ["Laravel 12", "PHP", "Blade", "Vite", "MySQL", "Eloquent ORM"],
     description:
       "A company website developed for Bali Cakrawala Geosurvey, a business providing surveying, mapping, and geospatial services. The platform presents the company's professional services, business partnerships, and surveying equipment catalog while providing accessible communication channels for potential customers.",
-    detail: `Developed a full-stack company website using Laravel, PHP, Blade, Vite, MySQL, and Eloquent ORM, translating client requirements into a responsive and maintainable digital platform.
+    detail: `Built a responsive Laravel and MySQL website with a catalog that groups surveying equipment by category and separates sales from rentals. Integrated WhatsApp so customers can inquire directly.
 
-Implemented an authenticated administration dashboard with content management capabilities for services, business partners, contact information, and product listings. Designed a dynamic product catalog that organizes surveying equipment by category and offering type, including sales and rental offerings.
-
-Developed dashboard statistics to help administrators monitor product listings by category and offering type. Integrated WhatsApp-based customer inquiries to simplify communication between potential customers and the business.
-
-The application enables the client to manage website content without requiring direct modifications to the source code, reducing dependency on developers for routine content maintenance.`,
+Built an authenticated dashboard for managing services, partners, contacts, and listings. Dashboard statistics summarize listings by category and offering type, and the client can update content without editing source code.`,
     gallery: [
       {
         title: "Company Profile",
@@ -148,13 +140,9 @@ The application enables the client to manage website content without requiring d
     techStack: ["Next.js", "Tailwind CSS", "PHP", "MySQL", "Vercel"],
     description:
       "A responsive business website developed for Transkudamas88, a chauffeur-driven car rental service based in Depok. The platform provides customers with an accessible overview of available vehicles, rental services, and business contact information.",
-    detail: `Developed a full-stack web application using Next.js, Tailwind CSS, PHP, and MySQL to support the client's digital presence and vehicle catalog management.
+    detail: `Built a responsive Next.js website that presents the rental fleet and services. Connected it to a PHP and MySQL backend to keep vehicle listings dynamic.
 
-Designed a responsive frontend that presents available vehicles and rental services across desktop and mobile devices. Integrated the frontend with a PHP and MySQL backend to support dynamic fleet listings and database-driven content.
-
-Implemented a content management workflow that allows the client to maintain vehicle information without manually editing website source code.
-
-Deployed the frontend on Vercel, delivering a publicly accessible business website that supports customer inquiries and provides the company with a maintainable digital platform for showcasing its rental fleet.`,
+Implemented a workflow that lets the client update fleet listings without editing source code. Deployed the public frontend on Vercel so customers can browse vehicles and contact the business.`,
     gallery: [],
   },
   {
@@ -170,13 +158,9 @@ Deployed the frontend on Vercel, delivering a publicly accessible business websi
     techStack: ["Next.js", "Gemini API", "LLM", "RAG"],
     description:
       "DocuMind ID is a Generative AI-powered document question-answering application designed to help users retrieve information from Indonesian-language documents through natural-language queries. It provides a conversational approach to document exploration, reducing the need to manually search through lengthy document content.",
-    detail: `Developed a full-stack AI application using Next.js and Google Gemini API, combining Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG).
+    detail: `Built a full-stack Next.js app with a retrieval-augmented generation pipeline for Indonesian-language documents. The pipeline retrieves relevant passages before passing them to Google Gemini to ground its answers.
 
-Designed a document question-answering workflow in which relevant document context is retrieved before being passed to the language model. The retrieved information provides additional context for answer generation, rather than relying solely on the model's pretrained knowledge.
-
-Integrated Google Gemini API to generate contextual responses based on retrieved document content, with a focus on Indonesian-language questions and documents.
-
-Built the application interface and AI integration within a unified Next.js application and deployed it on Vercel. The project demonstrates practical experience in Generative AI integration, document retrieval, context-aware response generation, and full-stack AI application development.`,
+Implemented the conversational interface and AI integration in the same Next.js app and deployed it on Vercel.`,
     gallery: [
       {
         title: "DocuMind ID Interface",
@@ -208,13 +192,9 @@ Built the application interface and AI integration within a unified Next.js appl
     ],
     description:
       "The official company website of Dhurva Tech, a software house co-founded to deliver software engineering, web development, and artificial intelligence solutions. The website serves as the company's digital identity, presenting its services, project portfolio, and professional capabilities to prospective clients.",
-    detail: `Developed Dhurva Tech's official company website as a Co-Founder and Full-Stack Developer, translating the company's business objectives and service offerings into a public-facing digital platform.
+    detail: `Built a responsive React and TypeScript website that presents Dhurva Tech’s services and past work to prospective clients. A PHP and MySQL backend lets admins manage portfolio content.
 
-Developed a responsive frontend using React, TypeScript, Vite, and Tailwind CSS, supported by a PHP and MySQL backend for dynamic portfolio content management.
-
-Implemented page metadata management using React Helmet to support search engine visibility and structured presentation of company information. Established a Git Hook-based deployment workflow and deployed the frontend through Vercel.
-
-The website supports the company's business development activities by providing prospective clients with a centralized reference for its technical expertise, previous projects, and service offerings. It also reflects my experience combining software development with business positioning and entrepreneurial decision-making.`,
+Used React Helmet to manage page metadata for search engines, set up a Git hook-based deployment workflow, and hosted the frontend on Vercel.`,
     gallery: [],
   },
   {
@@ -241,17 +221,9 @@ The website supports the company's business development activities by providing 
     ],
     description:
       "JudiJadiRugi is a web-based Natural Language Processing (NLP) application designed to identify YouTube comments promoting online gambling. The system combines machine learning-based text classification with a Human-in-the-Loop feedback mechanism, allowing users to submit corrections and administrators to review potential additions to the labeled dataset.",
-    detail: `Independently developed an end-to-end NLP classification system as part of my undergraduate thesis, using a dataset of 10,230 labeled Indonesian-language YouTube comments.
+    detail: `For my undergraduate thesis, I built an NLP pipeline using 10,230 labeled Indonesian-language YouTube comments, character normalization, obfuscation handling, and TF-IDF. Logistic regression outperformed XGBoost in the experiment reported in my CV, with 97.80% accuracy, 98.18% precision, 96.43% recall, and 97.30% F1.
 
-Designed a text preprocessing pipeline to address noisy and unstructured content, including character normalization and obfuscation handling. Applied Term Frequency-Inverse Document Frequency (TF-IDF) to transform textual content into numerical feature representations suitable for machine learning classification.
-
-Benchmarked Logistic Regression against XGBoost to evaluate their effectiveness in detecting online gambling promotional comments. Logistic Regression achieved an accuracy of 97.80%, precision of 98.18%, recall of 96.43%, and F1-score of 97.30% in the experiment reported in my CV.
-
-Implemented a confidence-based classification workflow and a two-layer Human-in-the-Loop mechanism in which users can submit feedback on model predictions and administrators review corrections before incorporating them into a labeled feedback dataset.
-
-Integrated the machine learning pipeline with the YouTube Data API, FastAPI, Next.js, PostgreSQL, and Prisma ORM. Developed the complete application independently, covering dataset preparation, model experimentation, backend API development, database design, frontend development, and feedback management.
-
-The project explores how machine learning and human oversight can work together to support the detection of harmful promotional content on digital platforms.`,
+I integrated the model with the YouTube Data API, FastAPI, Next.js, and PostgreSQL. The app uses prediction confidence and a two-step review process. Users submit corrections, and admins approve them before they enter the labeled feedback dataset.`,
     gallery: [
       {
         title: "System Overview",
@@ -291,15 +263,9 @@ The project explores how machine learning and human oversight can work together 
     ],
     description:
       "MyUnires UMY is a web-based student residence management platform developed for Universitas Muhammadiyah Yogyakarta. The application digitizes Quran memorization activities and residence administration through structured workflows for residents, assistant supervisors, supervisors, and administrators.",
-    detail: `Led a four-person development team as Team Leader and Full-Stack Developer, overseeing requirements analysis, system design, task delegation, development coordination, and technical implementation.
+    detail: `Led a four-person team through requirements, system design, and delivery. Built four role-based workflows for Quran memorization tracking, assignments, scoring, learning materials, and residence administration.
 
-Developed a multi-role application supporting four distinct user workflows, with features including Quran memorization progress tracking, assignment management, scoring, leaderboards, learning materials, and residence administration.
-
-Built the system using Next.js, React, TypeScript, Tailwind CSS, Express.js, Prisma ORM, and MySQL. Implemented institutional email authentication and Role-Based Access Control (RBAC) to manage permissions according to user responsibilities.
-
-The application was designed to centralize academic and residential activities that would otherwise require separate administrative processes.
-
-Recognized as a Top 10 Capstone Project at Universitas Muhammadiyah Yogyakarta and presented at Sleman City Hall, demonstrating the team's ability to translate institutional requirements into a functional software solution while maintaining effective project coordination.`,
+Implemented campus email authentication and role-based access control in a Next.js, Express.js, and MySQL application. The project earned Top 10 Capstone Project recognition at Universitas Muhammadiyah Yogyakarta and was presented at Sleman City Hall.`,
     gallery: [],
   },
 ];
